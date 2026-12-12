@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AirAware — Live Air Quality & Forecast</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Chart.js CDN for the 24-hour AQI forecast chart -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <!-- Top Navigation & Controls -->
+  <header class="header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">🌬️</span>
+        <div>
+          <h1>AirAware</h1>
+          <p class="tagline">Understand, monitor & plan around air quality</p>
+        </div>
+      </div>
+
+      <button id="themeToggle" class="btn btn-secondary" type="button" aria-label="Toggle dark mode">
+        🌙 Dark Mode
+      </button>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Location Search & GPS Controls -->
+    <section class="card controls-card" aria-label="Location controls">
+      <form id="searchForm" class="search-form">
+        <label for="cityInput" class="sr-only">Search city name</label>
+        <input
+          id="cityInput"
+          type="text"
+          placeholder="Search any city (e.g., Delhi, London, Tokyo)..."
+          autocomplete="off"
+        />
+        <button type="submit" class="btn btn-primary">Search</button>
+        <button id="gpsBtn" type="button" class="btn btn-secondary">📍 Use My Location</button>
+      </form>
+
+      <!-- Multiple city matches appear here if a city name exists in several places -->
+      <div id="citySuggestions" class="suggestions hidden" aria-live="polite"></div>
+
+      <!-- Status / Loading / Error Banner -->
+      <div id="statusMessage" class="status-message hidden" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- Unhealthy Air Warning Banner (Shown automatically when US AQI > 100) -->
+    <section id="alertBanner" class="alert-banner hidden" role="alert">
+      <div class="alert-icon" aria-hidden="true">⚠️</div>
+      <div>
+        <h2 id="alertTitle">Air Quality Alert</h2>
+        <p id="alertText"></p>
+      </div>
+    </section>
+
+    <!-- Main Dashboard (Hidden until data loads) -->
+    <div id="dashboard" class="dashboard hidden">
+      <!-- Location Header + Current US AQI Hero Card -->
+      <section class="grid-top">
+        <article class="card aqi-hero">
+          <div class="aqi-hero-header">
+            <div>
+              <p class="eyebrow">CURRENT LOCATION</p>
+              <h2 id="locationName">--</h2>
+              <p id="locationMeta" class="muted">--</p>
+            </div>
+            <span class="scale-pill" title="United States Environmental Protection Agency AQI Scale">
+              Scale: US AQI
+            </span>
+          </div>
+
+          <div class="aqi-score-row">
+            <div class="aqi-number-wrap">
+              <span id="aqiValue" class="aqi-number">--</span>
+              <span class="aqi-unit">US AQI</span>
+            </div>
+            <div class="aqi-status-wrap">
+              <span id="aqiBadge" class="aqi-badge">--</span>
+              <p id="aqiSummary" class="aqi-summary">--</p>
+            </div>
+          </div>
+
+          <!-- Visual US AQI Scale Reference -->
+          <div class="aqi-scale-bar" aria-label="US AQI scale reference">
+            <span class="scale-step good">0–50 Good</span>
+            <span class="scale-step moderate">51–100 Moderate</span>
+            <span class="scale-step sensitive">101–150 Sensitive</span>
+            <span class="scale-step unhealthy">151–200 Unhealthy</span>
+            <span class="scale-step very-unhealthy">201–300 Very Unhealthy</span>
+            <span class="scale-step hazardous">301+ Hazardous</span>
+          </div>
+        </article>
+
+        <!-- Best Time To Go Out Card -->
+        <article class="card best-time-card">
+          <p class="eyebrow">BEST TIME TO GO OUT (NEXT 24H)</p>
+          <h2 id="bestWindowTime">--</h2>
+          <p id="bestWindowAqi" class="best-aqi-badge">--</p>
+          <p id="bestWindowNote" class="muted">--</p>
+          <div id="cleanestHoursList" class="clean-hours-chips"></div>
+        </article>
+      </section>
+
+      <!-- Live Pollutants Breakdown -->
+      <section class="card">
+        <div class="section-head">
+          <div>
+            <h2>Live Pollutant Levels</h2>
+            <p class="muted">Measured concentrations in micrograms per cubic metre (µg/m³)</p>
+          </div>
+        </div>
+        <div id="pollutantsGrid" class="pollutants-grid">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </section>
+
+      <!-- 24-Hour Forecast Chart + Personalized Health Advice -->
+      <section class="grid-middle">
+        <article class="card chart-card">
+          <div class="section-head">
+            <div>
+              <h2>Next 24 Hours Forecast (US AQI)</h2>
+              <p class="muted">Green rings highlight your cleanest 3-hour outdoor window</p>
+            </div>
+          </div>
+          <div class="chart-wrapper">
+            <canvas id="forecastChart" aria-label="24-hour US AQI forecast chart"></canvas>
+          </div>
+        </article>
+
+        <article class="card health-card">
+          <div class="section-head">
+            <div>
+              <h2>Personalized Health Advice</h2>
+              <p class="muted">Select a group for tailored safety tips</p>
+            </div>
+          </div>
+
+          <label for="userTypeSelect" class="field-label">Who is this advice for?</label>
+          <select id="userTypeSelect" class="select-input">
+            <option value="general">General Public</option>
+            <option value="child">Children</option>
+            <option value="elderly">Elderly / Older Adults</option>
+            <option value="asthma">Asthma / Respiratory Condition</option>
+            <option value="exerciser">Outdoor Exerciser / Runner</option>
+          </select>
+
+          <div id="healthAdviceBox" class="advice-box">
+            <!-- Populated dynamically by app.js -->
+          </div>
+        </article>
+      </section>
+
+      <!-- Learn Section: Typical Sources & Health Effects -->
+      <section class="card">
+        <div class="section-head">
+          <div>
+            <h2>Learn About Pollutants</h2>
+            <p class="muted">
+              Simple guide to each pollutant, its <strong>typical</strong> common sources worldwide
+              (not sensors detecting specific local sources), and how it affects health.
+            </p>
+          </div>
+        </div>
+        <div id="learnGrid" class="learn-grid">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>
+        AirAware • Powered by free
+        <a href="https://open-meteo.com/en/docs/air-quality-api" target="_blank" rel="noopener">Open-Meteo Air Quality & Geocoding APIs</a>
+        • Scale: US AQI
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

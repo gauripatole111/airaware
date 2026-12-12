@@ -1,0 +1,568 @@
+/* =========================================================
+   AirAware Stylesheet — Clean, Responsive, Light & Dark Mode
+   ========================================================= */
+
+:root {
+  --bg: #f4f7fb;
+  --surface: #ffffff;
+  --surface-alt: #eef2f8;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #dbe3ee;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+  --radius: 16px;
+
+  /* US AQI Category Colors */
+  --aqi-good: #16a34a;
+  --aqi-good-bg: #dcfce7;
+  --aqi-moderate: #ca8a04;
+  --aqi-moderate-bg: #fef9c3;
+  --aqi-sensitive: #ea580c;
+  --aqi-sensitive-bg: #ffedd5;
+  --aqi-unhealthy: #dc2626;
+  --aqi-unhealthy-bg: #fee2e2;
+  --aqi-very-unhealthy: #9333ea;
+  --aqi-very-unhealthy-bg: #f3e8ff;
+  --aqi-hazardous: #881337;
+  --aqi-hazardous-bg: #ffe4e6;
+}
+
+/* Dark Mode Theme Variables */
+[data-theme="dark"] {
+  --bg: #0b1120;
+  --surface: #111827;
+  --surface-alt: #1e293b;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border: #263244;
+  --primary: #3b82f6;
+  --primary-hover: #60a5fa;
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+
+  --aqi-good-bg: rgba(22, 163, 74, 0.2);
+  --aqi-moderate-bg: rgba(202, 138, 4, 0.22);
+  --aqi-sensitive-bg: rgba(234, 88, 12, 0.22);
+  --aqi-unhealthy-bg: rgba(220, 38, 38, 0.22);
+  --aqi-very-unhealthy-bg: rgba(147, 51, 234, 0.22);
+  --aqi-hazardous-bg: rgba(136, 19, 55, 0.32);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.container {
+  width: min(1140px, 92%);
+  margin: 0 auto;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+.muted {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
+}
+
+/* Header */
+.header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 1rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand-icon {
+  font-size: 2rem;
+}
+
+.brand h1 {
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+.tagline {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Cards & Layout */
+.main-content {
+  padding: 1.5rem 0 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.35rem;
+  box-shadow: var(--shadow);
+}
+
+.section-head {
+  margin-bottom: 1rem;
+}
+
+.section-head h2 {
+  font-size: 1.15rem;
+  margin-bottom: 0.2rem;
+}
+
+/* Buttons & Inputs */
+.btn {
+  border: none;
+  border-radius: 10px;
+  padding: 0.7rem 1.05rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.1s ease, background-color 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
+
+.btn-secondary {
+  background: var(--surface-alt);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+  border-color: var(--primary);
+}
+
+.search-form {
+  display: flex;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.search-form input {
+  flex: 1 1 240px;
+  padding: 0.72rem 0.95rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-size: 0.98rem;
+}
+
+.search-form input:focus,
+.select-input:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+/* City Suggestions */
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+  align-items: center;
+}
+
+.suggestion-chip {
+  background: var(--surface-alt);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.35rem 0.8rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.suggestion-chip.active,
+.suggestion-chip:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* Status & Error Messages */
+.status-message {
+  margin-top: 0.9rem;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  background: var(--surface-alt);
+  border-left: 4px solid var(--primary);
+}
+
+.status-message.error {
+  background: var(--aqi-unhealthy-bg);
+  border-left-color: var(--aqi-unhealthy);
+}
+
+/* Alert Banner */
+.alert-banner {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 1.1rem 1.25rem;
+  border-radius: var(--radius);
+  background: var(--aqi-unhealthy-bg);
+  border: 2px solid var(--aqi-unhealthy);
+}
+
+.alert-banner.sensitive {
+  background: var(--aqi-sensitive-bg);
+  border-color: var(--aqi-sensitive);
+}
+
+.alert-icon {
+  font-size: 1.7rem;
+  line-height: 1;
+}
+
+.alert-banner h2 {
+  font-size: 1.05rem;
+  margin-bottom: 0.2rem;
+}
+
+/* Top Grid: Hero + Best Time */
+.grid-top {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 1.25rem;
+}
+
+.aqi-hero-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.scale-pill {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.aqi-score-row {
+  display: flex;
+  align-items: center;
+  gap: 1.35rem;
+  margin: 1.2rem 0;
+  flex-wrap: wrap;
+}
+
+.aqi-number-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 105px;
+}
+
+.aqi-number {
+  font-size: 3.1rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.aqi-unit {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+.aqi-badge {
+  display: inline-block;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  margin-bottom: 0.4rem;
+}
+
+.aqi-summary {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+/* US AQI Color Classes */
+.cat-good { color: var(--aqi-good); background: var(--aqi-good-bg); }
+.cat-moderate { color: var(--aqi-moderate); background: var(--aqi-moderate-bg); }
+.cat-sensitive { color: var(--aqi-sensitive); background: var(--aqi-sensitive-bg); }
+.cat-unhealthy { color: var(--aqi-unhealthy); background: var(--aqi-unhealthy-bg); }
+.cat-very-unhealthy { color: var(--aqi-very-unhealthy); background: var(--aqi-very-unhealthy-bg); }
+.cat-hazardous { color: var(--aqi-hazardous); background: var(--aqi-hazardous-bg); }
+
+/* Scale Reference Strip */
+.aqi-scale-bar {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.35rem;
+  margin-top: 0.5rem;
+}
+
+.scale-step {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-align: center;
+  padding: 0.3rem 0.2rem;
+  border-radius: 6px;
+}
+
+.scale-step.good { background: var(--aqi-good-bg); color: var(--aqi-good); }
+.scale-step.moderate { background: var(--aqi-moderate-bg); color: var(--aqi-moderate); }
+.scale-step.sensitive { background: var(--aqi-sensitive-bg); color: var(--aqi-sensitive); }
+.scale-step.unhealthy { background: var(--aqi-unhealthy-bg); color: var(--aqi-unhealthy); }
+.scale-step.very-unhealthy { background: var(--aqi-very-unhealthy-bg); color: var(--aqi-very-unhealthy); }
+.scale-step.hazardous { background: var(--aqi-hazardous-bg); color: var(--aqi-hazardous); }
+
+/* Best Time Card */
+.best-time-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.best-time-card h2 {
+  font-size: 1.65rem;
+  margin: 0.25rem 0;
+}
+
+.best-aqi-badge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  margin-bottom: 0.6rem;
+}
+
+.clean-hours-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.85rem;
+}
+
+.hour-chip {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.3rem 0.6rem;
+  border-radius: 8px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+}
+
+/* Pollutants Grid */
+.pollutants-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.9rem;
+}
+
+.pollutant-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.95rem;
+  border-top: 4px solid var(--border);
+}
+
+.pollutant-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.45rem;
+}
+
+.pollutant-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.pollutant-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.18rem 0.5rem;
+  border-radius: 999px;
+}
+
+.pollutant-value {
+  font-size: 1.55rem;
+  font-weight: 800;
+}
+
+.pollutant-unit {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Middle Grid: Chart + Health Advice */
+.grid-middle {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 1.25rem;
+}
+
+.chart-wrapper {
+  position: relative;
+  height: 290px;
+  width: 100%;
+}
+
+.field-label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.select-input {
+  width: 100%;
+  padding: 0.68rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+}
+
+.advice-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.advice-box h3 {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.advice-box ul {
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.93rem;
+}
+
+/* Learn Grid */
+.learn-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.learn-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.learn-card h3 {
+  font-size: 1rem;
+  margin-bottom: 0.4rem;
+}
+
+.learn-card p {
+  font-size: 0.9rem;
+  margin-bottom: 0.45rem;
+}
+
+.learn-card p:last-child {
+  margin-bottom: 0;
+}
+
+/* Footer */
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 1.25rem 0;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.footer a {
+  color: var(--primary);
+}
+
+/* Mobile Responsive Adjustments */
+@media (max-width: 860px) {
+  .grid-top,
+  .grid-middle {
+    grid-template-columns: 1fr;
+  }
+
+  .aqi-scale-bar {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

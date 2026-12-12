@@ -1,6 +1,6 @@
 # 🌬️ AirAware — Understand, Monitor & Plan Around Air Quality
 
-### 🚀 [**Open Live App (AirAware)**](https://YOUR-USERNAME.github.io/airaware/)
+### 🚀 [**Open Live App (AirAware)**](https://gauripatole111.github.io/airaware/)
 
 ---
 
